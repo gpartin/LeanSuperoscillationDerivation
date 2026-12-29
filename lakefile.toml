@@ -1,0 +1,15 @@
+name = "LeanSuperoscillationDerivation"
+defaultTargets = ["LeanSuperoscillationDerivation"]
+
+[[lean_lib]]
+name = "LeanSuperoscillationDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+
+[[require]]
+name = "LeanMoshinskyDerivation"
+git = "https://github.com/gpartin/LeanMoshinskyDerivation.git"
+rev = "7377f0b6339c162465942cb3a3fd36e4ec5dd297"
