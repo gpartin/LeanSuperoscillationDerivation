@@ -12,4 +12,4 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 [[require]]
 name = "LeanMoshinskyDerivation"
 git = "https://github.com/gpartin/LeanMoshinskyDerivation.git"
-rev = "6c3e3f8eb0539e77f64de22724841601a18383c2"
+rev = "b2216108de9c5ab2a741c7a01c9ef967cc22c42e"

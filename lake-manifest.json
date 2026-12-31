@@ -11,8 +11,8 @@
       "type": "git",
       "url": "https://github.com/gpartin/LeanMoshinskyDerivation.git",
       "subDir": null,
-      "rev": "6c3e3f8eb0539e77f64de22724841601a18383c2",
-      "inputRev": "6c3e3f8eb0539e77f64de22724841601a18383c2"
+      "rev": "b2216108de9c5ab2a741c7a01c9ef967cc22c42e",
+      "inputRev": "b2216108de9c5ab2a741c7a01c9ef967cc22c42e"
     },
     {
       "name": "LeanTalbotDerivation",
@@ -23,8 +23,8 @@
       "type": "git",
       "url": "https://github.com/gpartin/LeanTalbotDerivation.git",
       "subDir": null,
-      "rev": "6029603589032cb3c6d90abe6fb15836e8b47636",
-      "inputRev": "6029603589032cb3c6d90abe6fb15836e8b47636"
+      "rev": "1ff10d20360f9b26996eded7651bb37e2ed1c18b",
+      "inputRev": "1ff10d20360f9b26996eded7651bb37e2ed1c18b"
     },
     {
       "name": "LeanWignerDerivation",
@@ -35,8 +35,8 @@
       "type": "git",
       "url": "https://github.com/gpartin/LeanWignerDerivation.git",
       "subDir": null,
-      "rev": "8b7a3d430568d0073766a49561ece23838e65dcd",
-      "inputRev": "8b7a3d430568d0073766a49561ece23838e65dcd"
+      "rev": "7767063a984b5df7571ce3db84440424f0773471",
+      "inputRev": "7767063a984b5df7571ce3db84440424f0773471"
     },
     {
       "name": "LeanEhrenfestDerivation",
@@ -46,8 +46,8 @@
       "inherited": true,
       "type": "git",
       "url": "https://github.com/gpartin/LeanEhrenfestDerivation.git",
-      "rev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f",
-      "inputRev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f",
+      "rev": "2eb46302bfcd9a310312a8da2253eae2bb25d1e1",
+      "inputRev": "2eb46302bfcd9a310312a8da2253eae2bb25d1e1",
       "subDir": null
     },
     {
