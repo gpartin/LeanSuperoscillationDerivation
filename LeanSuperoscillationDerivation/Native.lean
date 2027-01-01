@@ -20,7 +20,7 @@ def observation (L N : ℕ) [NeZero L] (h : ℝ) (n : ℕ) (j : Fin 2) (x : ℝ)
   nativeEnvelope L h (harmonic N) (coefficient N) n j
     (Moshinsky.detectorSite L (1 / (N : ℝ)) x)
 
-private theorem detector_error (L : ℕ) [NeZero L] {N : ℕ} (hN : 0 < N) (x : ℝ) :
+theorem detector_error (L : ℕ) [NeZero L] {N : ℕ} (hN : 0 < N) (x : ℝ) :
     |(N : ℝ) * (gridSpacing L * (Moshinsky.detectorSite L (1 / (N : ℝ)) x : ℤ)) - x| ≤
       N * gridSpacing L := by
   have hp : (0 : ℝ) < N := by exact_mod_cast hN

@@ -44,7 +44,7 @@ theorem normalized_band {N : ℕ} (hN : 0 < N) (i : Fin (N + 1)) :
 /-- The single binomial factor has only the two band-edge phases. -/
 def seed (u : ℝ) : ℂ := (3 / 2) * unitPhase u + (-1 / 2) * unitPhase (-u)
 
-private theorem phase_pow (u : ℝ) (n : ℕ) :
+theorem phase_pow (u : ℝ) (n : ℕ) :
     unitPhase u ^ n = unitPhase ((n : ℝ) * u) := by
   induction n with
   | zero => simp [unitPhase]
@@ -69,7 +69,7 @@ theorem profile_eq_pow (N : ℕ) (x : ℝ) : profile N x = seed (x / N) ^ N := b
   unfold coefficient
   ring
 
-private theorem phase_taylor {u : ℝ} (hu : |u| ≤ 1) :
+theorem phase_taylor {u : ℝ} (hu : |u| ≤ 1) :
     ‖unitPhase u - (1 + I * (u : ℂ))‖ ≤ u ^ 2 := by
   have hn : ‖I * (u : ℂ)‖ = |u| := by simp [Complex.norm_real, Real.norm_eq_abs]
   have hh := Complex.norm_exp_sub_one_sub_id_le (x := I * (u : ℂ)) (hn.trans_le hu)
@@ -94,7 +94,7 @@ private theorem seed_error {u : ℝ} (hu : |u| ≤ 1 / 2) :
   norm_num at h₂ h₃ ⊢
   nlinarith only [h₁, h₂, h₃]
 
-private theorem power_error {z w : ℂ} {d : ℝ} (hd : 0 ≤ d)
+theorem power_error {z w : ℂ} {d : ℝ} (hd : 0 ≤ d)
     (hw : ‖w‖ = 1) (he : ‖z - w‖ ≤ d) (N : ℕ) :
     ‖z ^ N - w ^ N‖ ≤ N * d * Real.exp (N * d) := by
   have hz : ‖z‖ ≤ Real.exp d := calc

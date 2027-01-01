@@ -1,2 +1,7 @@
 module
 public import LeanSuperoscillationDerivation.Diagnostics
+public import LeanSuperoscillationDerivation.CostBounds
+public import LeanSuperoscillationDerivation.GeneralProfile
+public import LeanSuperoscillationDerivation.GeneralCost
+public import LeanSuperoscillationDerivation.GeneralNative
+public import LeanSuperoscillationDerivation.GeneralIntensity
