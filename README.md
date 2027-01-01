@@ -26,7 +26,8 @@ same dimensionless spatial coordinate.
    where P is the sum of the squared coefficient magnitudes.
    `resolved_fringe_sign` also certifies the alternating half-cycle signs.
 4. The generalized extension replaces the apparent frequency 2 by any
-   selected value while retaining the same legal native band. It proves a
+   selected value a >= 1 (with superoscillatory targets a > 1) while
+   retaining the same legal native band. It proves a
    uniform profile bound, a finite committed-tick detector window, exact
    native mean-intensity conservation, and explicit exponential lower and
    upper preparation costs. The end-to-end theorem is
@@ -38,6 +39,25 @@ carrier-removed native readout. The intensity is relative to the spatial
 mean of one transverse component, so on a finite periodic grid the
 normalized probability per site is this intensity divided by the site
 count. The duration is a guaranteed lower bound. No simulations are used.
+
+## LeanPool acceptance
+
+The finite-window derivation was accepted by [LeanPool PR #1822](https://github.com/LeanPool/lean-pool/pull/1822)
+on January 1, 2027. The exact accepted [project card](https://github.com/LeanPool/lean-pool/blob/c46e2914f17c29874ab66722d78abc7f9799d1b2/LeanPool/projects/c19-superoscillation.yaml)
+and [proof module](https://github.com/LeanPool/lean-pool/blob/c46e2914f17c29874ab66722d78abc7f9799d1b2/LeanPool/C19Superoscillation/GeneralIntensity.lean)
+are pinned to merge commit `c46e2914f17c29874ab66722d78abc7f9799d1b2`.
+The project card records owner source `36323ac9fb434f7b49a30c01b11ef4904e3a318a`.
+
+The accepted challenge/submission pair registers
+`Superoscillation.general_intensity_of_error`: a uniform complex-amplitude
+error gives two normalized intensity bounds without removing preparation cost.
+The accepted production library and formalization metadata additionally
+include `Superoscillation.general_native_lifetime_intensity`: for a stable
+native step, a fixed nonnegative window radius, target a >= 1 and tolerance
+strictly between zero and one, a prepared packet has a positive finite
+duration with explicit cost and intensity bounds. This does not assert a new
+native harmonic outside the legal band, unbounded lifetime, superluminal
+signaling, nonlinear particle persistence or experimental confirmation.
 
 ## Verification
 

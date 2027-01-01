@@ -2,7 +2,8 @@
 
 ## Reuse and authority
 
-C19Core is pinned at `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`.
+The accepted owner source has C19Core pinned at
+`0604380407f4bf6806e378802ae226bcc0826383` in lake-manifest.json.
 It supplies the complex three-component Psi and chi fields, the flat
 sixth-power chi-density well, directed exterior-area bonds and direct
 chi spring on C19, and the synchronous centered action update. The
@@ -22,13 +23,19 @@ chi''_i = -[|Psi_i|^2 + 3(|chi_i|^2 - 361)^5/19^8] chi_i
 q_next = 2 q_now - q_previous + dt^2 q''_now,  q = (Psi, chi)
 ```
 
-The consumer compiles against Moshinsky
-`7377f0b6339c162465942cb3a3fd36e4ec5dd297` for detector rounding, Talbot
-`1a747f09e381de0f6479f3cd3bbd06c3958e70e8` for the native carrier-removed
-synthesis and action bridge, Wigner
-`85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2` for unit-phase bounds, tick
+The accepted owner's exact Lean 4.37.0 lake-manifest.json pins Moshinsky
+`b2216108de9c5ab2a741c7a01c9ef967cc22c42e` for detector rounding, Talbot
+`1ff10d20360f9b26996eded7651bb37e2ed1c18b` for native carrier-removed
+synthesis and the action bridge, Wigner
+`7767063a984b5df7571ce3db84440424f0773471` for unit-phase bounds, tick
 rounding and the no-alias theorem, and Quantum Speed Limit
-`b1d48f215dc5f649bb2c41dc993bbb6c33948c09` for native Parseval.
+`7135d81a17b7de38b225460d8df198ad1e6d0669` for native Parseval.
+The transitive Ehrenfest pin is
+`2eb46302bfcd9a310312a8da2253eae2bb25d1e1`; Mathlib is
+`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`.
+These are the accepted owner package revisions, not a claim that all
+historical provider snapshots are identical to later LeanPool ports.
+
 The new implication is a superoscillatory witness with independently
 certified bandwidth, tick duration and normalization. The older Fresnel,
 revival and Wigner theorems do not supply this witness.
@@ -75,3 +82,23 @@ revival and Wigner theorems do not supply this witness.
 - The generalized target frequency is a **prepared readout**, not a new
   eigenfrequency, superluminal signal, nonlinear solution, or interaction
   sector. The native result is a free tangent about the documented background.
+
+## Accepted LeanPool source parity
+
+LeanPool PR #1822 merged at
+`c46e2914f17c29874ab66722d78abc7f9799d1b2` (January 1, 2027) from
+accepted submission head `e472e0dd1bc724f225146e3d1b158b84e8941d9d`.
+All nine production modules were compared against owner snapshot
+`36323ac9fb434f7b49a30c01b11ef4904e3a318a`. Differences are downstream
+namespace imports, port license and module docs, removed diagnostic
+`#check` lines, whitespace, and two proof-only tactic refinements:
+`general_profile_at_zero` makes the zero-seed equality explicit, and
+`band_no_alias` uses a restricted simplification list. No mathematical
+statement or definition changed. The existing owner proof source remains
+unchanged.
+
+The project's registered challenge declaration is
+`Superoscillation.general_intensity_of_error`; the separately listed
+end-to-end production result is `Superoscillation.general_native_lifetime_intensity`.
+The acceptance verifies formal mathematics in the documented finite-window
+prepared free-transverse regime, not unrestricted physical superoscillation.
