@@ -1,0 +1,15 @@
+{
+  "id": 25882170,
+  "doi": "10.5281/zenodo.25882170",
+  "title": "Finite-Window Superoscillations and Intensity Costs in a Reciprocal Cubic Lattice: Certified bandwidth, native committed ticks and preparation cost in Lean 4",
+  "repo": "LeanSuperoscillationDerivation",
+  "files": {
+    "Superoscillation-v1.tex": "889249264982fada7cfb6c834f97b5c5",
+    "Superoscillation-v1.pdf": "6f62687404afa987c348880e801b2498"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25882170",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25882169",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
