@@ -15,9 +15,9 @@ generalized profile may change prepared spectral coefficients, but must use
 the same action-derived native propagation and separately prove its band and
 intensity cost.
 
-The Workspace `before` discovery attempt was blocked by the unrelated
-registered `LeanHiggsSelfCouplingDerivation` checkout lacking a valid HEAD.
-This is a coverage gap. The closest compiled owner results are
+During the original extension, the Workspace `before` discovery attempt
+was blocked by the unrelated registered `LeanHiggsSelfCouplingDerivation` checkout lacking a valid HEAD.
+This was a coverage gap. The closest compiled owner results are
 `Superoscillation.profile_eq_pow`, `short_ripple_bound`,
 `native_superoscillations`, `native_mean_intensity`, and
 `native_lifetime_intensity`. The missing implication is a quantitative
@@ -43,3 +43,13 @@ reported `C19_SUPEROSCILLATION_AUDIT_PASS`; printed final theorems use only
 `propext`, `Classical.choice`, and `Quot.sound`. Source scan found no
 `sorry`, `admit`, `axiom`, or `unsafe`. The only remaining warnings are
 nonproduction audit style notices for the two compiled provider applications.
+
+## Accepted status
+
+The nine-module finite-window extension is now merged as
+[LeanPool PR #1822](https://github.com/LeanPool/lean-pool/pull/1822),
+exact merge `c46e2914f17c29874ab66722d78abc7f9799d1b2`.
+The earlier discovery blockage above is retained as historical context,
+not a current submission blocker. The native scope and explicit cost
+constraints remain unchanged. See [README.md](README.md) and
+[RED_TEAM.md](RED_TEAM.md) for the immutable accepted source and parity.
