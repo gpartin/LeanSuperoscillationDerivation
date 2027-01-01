@@ -29,8 +29,17 @@ private def actionReuseEvidence (L N : ℕ) [NeZero L] {h : ℝ}
   nativeEnvelope_action_step L hs (harmonic N) (coefficient N) n
     (Moshinsky.detectorSite L (1 / (N : ℝ)) x)
 
+open C19Talbot C19SpeedLimit Superoscillation in
+private def generalizedActionReuseEvidence (a : ℝ) (L N : ℕ) [NeZero L] {h : ℝ}
+    (hs : StableBand h) (n : ℕ) (x : ℝ) :=
+  nativeEnvelope_action_step L hs (harmonic N) (generalCoefficient a N) n
+    (Moshinsky.detectorSite L (1 / (N : ℝ)) x)
+
 #print axioms Superoscillation.short_ripple_bound
 #print axioms Superoscillation.native_superoscillations
 #print axioms Superoscillation.native_mean_intensity
 #print axioms Superoscillation.native_lifetime_intensity
 #print axioms Superoscillation.resolved_fringe_sign
+#print axioms Superoscillation.general_native_superoscillations
+#print axioms Superoscillation.general_native_mean_intensity
+#print axioms Superoscillation.general_native_lifetime_intensity

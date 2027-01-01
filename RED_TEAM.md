@@ -58,3 +58,20 @@ revival and Wigner theorems do not supply this witness.
   reference and a bounded observation window. The proof establishes no
   nonlinear persistence, interacting electron, extra Fourier mode, or
   spatially uniform superoscillation.
+
+## Generalized frequency extension
+
+- `general_profile_eq_pow` proves that a selectable target frequency is
+  prepared from the same legal harmonic band. The native propagation
+  remains the exact centered transverse update; a higher native Fourier
+  component is never inserted.
+- `general_native_superoscillations` supplies one finite preparation and a
+  positive committed-tick interval for every fixed detector window and
+  requested accuracy. The order is selected before grid refinement.
+- `general_power_sandwich` and `general_native_mean_intensity` quantify the
+  growing spectral cost and show the same mean intensity is conserved at
+  every tick. `general_native_lifetime_intensity` bounds the normalized
+  detector response through the whole certified interval.
+- The generalized target frequency is a **prepared readout**, not a new
+  eigenfrequency, superluminal signal, nonlinear solution, or interaction
+  sector. The native result is a free tangent about the documented background.

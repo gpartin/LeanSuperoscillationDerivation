@@ -39,7 +39,7 @@ theorem target_half_cycle (k : ℕ) :
   unfold unitPhase
   have he : (I : ℂ) * ((2 * ((k : ℝ) * (Real.pi / 2)) : ℝ) : ℂ) =
       (k : ℂ) * ((Real.pi : ℂ) * I) := by push_cast; ring
-  rw [he, Complex.exp_nat_mul, Complex.exp_pi_mul_I]
+  rw [he, Complex.exp_natCast_mul, Complex.exp_pi_mul_I]
 
 /-- In particular the lifetime theorem certifies alternating signs over
 as many half cycles as fit in the prescribed detector window. -/

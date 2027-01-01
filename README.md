@@ -25,6 +25,12 @@ same dimensionless spatial coordinate.
    of at least `(1-eta)^2/P` and at most `(1+eta)^2/(3/2)^(2N)`,
    where P is the sum of the squared coefficient magnitudes.
    `resolved_fringe_sign` also certifies the alternating half-cycle signs.
+4. The generalized extension replaces the apparent frequency 2 by any
+   selected value while retaining the same legal native band. It proves a
+   uniform profile bound, a finite committed-tick detector window, exact
+   native mean-intensity conservation, and explicit exponential lower and
+   upper preparation costs. The end-to-end theorem is
+   `general_native_lifetime_intensity`.
 
 This is the free transverse first variation of the unchanged v40.5
 two-field action at its homogeneous reference. The amplitude is a
@@ -35,12 +41,13 @@ count. The duration is a guaranteed lower bound. No simulations are used.
 
 ## Verification
 
-Use Lean 4.36.0 with the dependencies pinned in `lake-manifest.json`.
+Use the registered Lean 4.37.0 C19Workspace checkout and its guarded
+`research-preflight --build` with exact shared package overrides. Run
+`verify.py` separately with those same validated overrides for the complete
+owner audit. Do not download another Mathlib cache for local verification.
 
-```sh
-lake exe cache get
-python -X utf8 verify.py
-```
+The expanded owner library has more than 1,000 nonblank, non-comment Lean
+source lines. This line count is not evidence of nonlinear persistence.
 
 The verifier builds all production modules, checks exact module coverage,
 and audits every compiled production constant against the standard Lean
