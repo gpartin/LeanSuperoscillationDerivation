@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it."
+title: "Finite-Window Superoscillations and Intensity Costs in a Reciprocal Cubic Lattice"
+authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: "https://orcid.org/0009-0004-0327-6528"
+repository-code: "https://github.com/gpartin/LeanSuperoscillationDerivation"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Finite-Window Superoscillations and Intensity Costs in a Reciprocal Cubic Lattice: Certified bandwidth, native committed ticks and preparation cost in Lean 4"
+  authors:
+    - family-names: Partin
+      given-names: Greg D.
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2027
+  doi: "10.5281/zenodo.25882170"

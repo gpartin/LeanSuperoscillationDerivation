@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal,pdftitle={Finite-Window Superoscillations and Intensity Costs in a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\setlength{\emergencystretch}{4em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\title{\textbf{Finite-Window Superoscillations and Intensity Costs in a Reciprocal Cubic Lattice}\\[4pt]\large Certified bandwidth, native committed ticks and preparation cost in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- LeanPool submitted; review pending}}\end{center}
+\begin{abstract}
+Finite coherent superpositions can approximate spatial variations faster than any constituent Fourier mode over a bounded window. For the free transverse first variation of a reciprocal cubic-lattice action, we construct such packets using the classical binomial profile and legal harmonics in a dimensionless band $[-1,1]$. The formalization identifies the initial profile, proves a uniform error bound, follows the exact centered-update phase at committed lattice ticks, and obtains a positive observation duration on all sufficiently refined grids. Native Parseval gives the conserved mean intensity and exponential preparation costs as functions of the selectable apparent frequency and binomial order. The result applies to prepared free-tangent packets and bounded detector windows only; it neither creates additional Fourier modes nor establishes persistent nonlinear particles or empirical superresolution. The exact public Lean 4.37.0 owner proof and audit passed; the generalized endpoint was submitted to LeanPool with review pending at preparation.
+\end{abstract}
+\section{Problem and native action scope}
+Superoscillation refers to locally rapid variation of a band-limited function, arising from interference rather than extra Fourier support. The classical Aharonov--Berry construction and related applications are surveyed in the superoscillation roadmap \cite{Berry}. The present target is to connect a chosen family to the exact native centered update, certify finite-window error and duration, and normalize the resulting intensity by the original packet rather than by the small detector amplitude.
+
+The unchanged action uses two complex vector fields with homogeneous reference $\chi_0=19$, six directed face bonds of weight $2$ and twelve edge bonds of weight $1$. Its centered update is $q_{n+1}=2q_n-q_{n-1}+h^2\,\mathrm{acceleration}(q_n)$. We work only in the free transverse first variation, under the imported stable timestep condition \texttt{StableBand}: $h>0$ and $425h^2<4$. Both transverse channels use the same dimensionless spatial coordinate for the spectral band and comparison wave.
+\section{Prepared profile and genuine bandwidth}
+For positive integer $N$ and real apparent frequency $a$, define
+\begin{align*}
+B_{N,a}(x)&=\left(\frac{1+a}{2}e^{\ii x/N}
++\frac{1-a}{2}e^{-\ii x/N}\right)^N\\
+&=\sum_{i=0}^{N}c_i e^{\ii(2i-N)x/N},\\
+c_i&=\binom Ni\left(\frac{1+a}{2}\right)^i
+\left(\frac{1-a}{2}\right)^{N-i}.
+\end{align*}
+The equality is checked by \texttt{general\_profile\_eq\_pow}. Every normalized harmonic $(2i-N)/N$ lies in $[-1,1]$. For $a>1$, the intended comparison $e^{\ii a x}$ varies faster than the band edge. This uses interference among the actual allowed coefficients, including the negative binomial factor. For $a=1$ it is just a band-edge plane wave.
+
+For a specified detector radius $X\geq0$, $|x|\leq X$, positive order $N$, $X\leq N$ and $|a|X\leq N$, the generalized profile theorem proves
+\begin{equation}
+ |B_{N,a}(x)-e^{\ii a x}|\leq ND\exp(ND),\quad
+ D=\left(\left|\tfrac{1+a}{2}\right|+
+ \left|\tfrac{1-a}{2}\right|+a^2\right)\frac{X^2}{N^2}.
+\end{equation}
+A quadratic remainder for the small-step seed is lifted to its $N$th power by a finite power-difference inequality. For $a=2$, the bound reduces to $(6X^2/N)\exp(6X^2/N)$ for $N\geq2X$. No high-frequency native mode is assumed.
+\section{Exact committed-tick control}
+Use integer harmonic labels $2i-N$ along one axis of a periodic grid of side $L$. The condition $2N<L$ prevents modulo-$L$ aliasing across their full span. The dimensionless packet is evaluated using $x/N$ in the carrier-removed synthesis.
+
+The propagation uses the exact stable centered roots of the action-derived transverse operator, not substitution of a continuum wave update. Denote the carrier-removed native readout in channel $j$ by $\mathcal A_{L,N,a,h}(n,j,x)$. The checked finite-grid drift bound is
+\begin{equation}
+ |\mathcal A(n,j,x)-\mathcal A(0,j,x)|
+ \leq \tau_n D_{L,N,a,h},
+\end{equation}
+where parameters are suppressed on the left. Here $\tau_n=nh\Delta_L^2$ is elapsed native slow time, and $D_{L,N,a,h}$ is the sum of absolute coefficients weighted by the absolute exact rest-subtracted scaled mode rates. A continuum quadratic comparison is used only to bound these rates under refinement, not to replace the exact finite-grid phases.
+
+For every stable $h$, any selectable $a$, every $X\geq0$ and tolerance $\eta>0$, the owner proves existence of a fixed $N>0$, $L_0>2N$, and $T>0$ such that for every $L\geq L_0$ and $\tau\in[0,T]$, at the actual committed tick
+$n=\operatorname{atTick}(h,\Delta_L,\tau)$,
+\begin{equation}
+ \forall |x|\leq X,\ j\in\{0,1\},\qquad
+ |\mathcal A_{L,N,a,h}(n,j,x)-e^{\ii a x}|<\eta.
+\end{equation}
+Here $\Delta_L=2\pi/L$ is grid spacing in the resolved chart and $\operatorname{atTick}(h,\Delta_L,\tau)=\lfloor\tau/(h\Delta_L^2)\rfloor_+$ is nonnegative integer rounding down. Integer-tick rounding and native synthesis are imported from the exact prior owner developments. The factor-two proof separately resolves any prescribed finite number of committed ticks under sufficiently fine refinement. A positive slow-time observation interval is certified, not optimized. The theorem gives no indefinite lifetime.
+\section{Normalization and exponential preparation cost}
+The prepared spectral power is $P_{N,a}=\sum_{i=0}^N|c_i|^2$. For $a\geq1$, the exact absolute coefficient sum is $\sum_i|c_i|=a^N$, and the edge coefficient proves the lower bound in
+\begin{equation}
+ \left(\frac{1+a}{2}\right)^{2N}\leq P_{N,a}\leq a^{2N}.
+\end{equation}
+Mode phases retain unit magnitude in the stable update. Distinct native mode labels ($2N<L$) permit direct application of native Parseval, identifying this as the conserved spatial mean intensity for each transverse component.
+
+Define $I(n,j,x)=|\mathcal A(n,j,x)|^2/P_{N,a}$. Under amplitude error $<\eta$ with $0<\eta<1$, these bounds imply
+\begin{equation}
+ \frac{(1-\eta)^2}{a^{2N}}\leq I(n,j,x)
+ \leq\frac{(1+\eta)^2}{((1+a)/2)^{2N}}.
+\end{equation}
+The end-to-end theorem \texttt{general\_native\_lifetime\_intensity} gives both the amplitude-error and intensity bounds on one and the same prepared window, packet order, refinement threshold and native tick schedule. For $a>1$ the certified upper bound can become exponentially small in order. Rapid local phase is obtained at the cost of large global preparation weights, not new spectral content.
+
+As an illustration of the inequality, choosing $a=2$, $N=10$ and $\eta=0.1$ bounds the normalized intensity between $0.81/2^{20}$ and $1.21/(3/2)^{20}$ whenever the amplitude-error condition holds. This is a conditional evaluation of the bound, not a simulation or an assertion that the chosen order achieves that error on an arbitrary window. Relative intensity is not probability per site; the latter normalization would also divide by the site count. No measurement outcome selection is claimed.
+\section{Reproducibility, scope and conclusion}
+The exact owner revision is \href{https://github.com/gpartin/LeanSuperoscillationDerivation/tree/36323ac9fb434f7b49a30c01b11ef4904e3a318a}{\texttt{36323ac9}} and its locked manifest uses Lean 4.37.0. Its \href{https://github.com/gpartin/LeanSuperoscillationDerivation/actions/runs/53127715305}{exact main hosted proof audit} passed. The verifier builds all owned production modules and audits every production declaration, allowing only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Selected declarations in namespace \texttt{Superoscillation}:
+\begin{center}\small
+\begin{tabular}{@{}p{.30\linewidth}p{.66\linewidth}@{}}
+\toprule
+Result & Declaration\\\midrule
+Binomial profile & \texttt{general\_profile\_eq\_pow}\\
+Profile error & \texttt{general\_short\_ripple\_bound}\\
+Exact tick drift & \texttt{general\_observation\_drift}\\
+Quantified window & \texttt{general\_native\_superoscillations}\\
+Power bounds & \texttt{general\_power\_sandwich}\\
+Mean intensity & \texttt{general\_native\_mean\_intensity}\\
+Combined certificate & \texttt{general\_native\_lifetime\_intensity}\\
+\bottomrule
+\end{tabular}
+\end{center}
+LeanPool \href{https://github.com/LeanPool/lean-pool/pull/1822}{PR \#1822} (submitted head \texttt{c6032920}; reviewed metadata-only successor \texttt{e472e0dd}) was open at preparation. This is not journal peer review. No experimentally calibrated lattice, new physical spectral component, interacting or persistent nonlinear particle, unlimited observation duration or spatially uniform superoscillation is established. The new result is a checked quantitative link between a prepared classical interference profile and the existing native finite-tick dynamic model. No simulation is used.
+
+\paragraph{AI transparency.} The author directed the mathematical investigation and selected its scope. OpenAI ChatGPT and Codex assisted with proof development, implementation, verification workflow and drafting. Mathematical verification is distinct from empirical validation.
+\begin{thebibliography}{9}
+\bibitem{Berry} M. Berry, N. Zheludev, Y. Aharonov et al., Roadmap on superoscillations, \emph{Journal of Optics} 21 (2019), 053002. \href{https://doi.org/10.1088/2040-8986/ab0191}{DOI: 10.1088/2040-8986/ab0191}.
+\bibitem{Core} G. D. Partin, C19Core, \href{https://github.com/gpartin/C19Core/tree/0604380407f4bf6806e378802ae226bcc0826383}{pinned action infrastructure 0604380}.
+\bibitem{Owner} G. D. Partin, LeanSuperoscillationDerivation, exact public revision and proof audit linked above (2027).
+\end{thebibliography}
+\end{document}
