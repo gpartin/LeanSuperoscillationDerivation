@@ -78,3 +78,5 @@ axioms. See [RED_TEAM.md](RED_TEAM.md) for the assumptions and reuse checks.
 ## Published research preprint
 
 [Finite-Window Superoscillations and Intensity Costs in a Reciprocal Cubic Lattice: Certified bandwidth, native committed ticks and preparation cost in Lean 4](https://doi.org/10.5281/zenodo.25882170) (version 1.0, January 1, 2027). The [stable concept DOI](https://doi.org/10.5281/zenodo.25882169) and [exact paper archive](paper/README.md) preserve the published files, proof source and current acceptance scope.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
